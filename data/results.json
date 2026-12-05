@@ -1,5 +1,251 @@
 {
   "source": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
   "date_limite": "2027-03-15",
-  "sites": {}
+  "sites": {
+    "canada.ca": {
+      "site": "canada.ca",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "ok",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "www1.canada.ca",
+          "emetteur": "Entrust OV TLS Issuing RSA CA 2",
+          "cle": "RSA 2048",
+          "p256": false,
+          "expire": "2027-02-14",
+          "sha256": "c9a42a531425a257bae4abd3f65ed1d1ee2bfd672432d5a0d5801826880befe4",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "Entrust OV TLS Issuing RSA CA 2",
+          "emetteur": "Sectigo Public Server Authentication Root R46",
+          "cle": "RSA 3072",
+          "p256": false,
+          "expire": "2027-12-10",
+          "sha256": "1f927f37470306afc3018ab049e6be1d3c0a3a45ca207f64f532512ba969eb94",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "Sectigo Public Server Authentication Root R46",
+          "emetteur": "Sectigo Public Server Authentication Root R46",
+          "cle": "RSA 4096",
+          "p256": false,
+          "expire": "2046-03-21",
+          "sha256": "7bb647a62aeeac88bf257aa522d01ffea395e0ab45c73f93f65654ec38f25a06",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "Aucune clé P-256 dans la chaîne."
+    },
+    "cloudflare.com": {
+      "site": "cloudflare.com",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "concerne",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "cloudflare.com",
+          "emetteur": "WE1",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2027-02-01",
+          "sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "WE1",
+          "emetteur": "GTS Root R4",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2029-02-20",
+          "sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "GTS Root R4",
+          "emetteur": "GTS Root R4",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2036-06-22",
+          "sha256": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "AC à clé P-256 dans la chaîne : WE1. Un nouveau certificat sera requis avant le 2027-03-15."
+    },
+    "github.com": {
+      "site": "github.com",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "concerne",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "github.com",
+          "emetteur": "Sectigo Public Server Authentication CA DV E36",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2027-01-27",
+          "sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "Sectigo Public Server Authentication CA DV E36",
+          "emetteur": "Sectigo Public Server Authentication Root E46",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2036-03-21",
+          "sha256": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "Sectigo Public Server Authentication Root E46",
+          "emetteur": "Sectigo Public Server Authentication Root E46",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2046-03-21",
+          "sha256": "c90f26f0fb1b4018b22227519b5ca2b53e2ca5b3be5cf18efe1bef47380c5383",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "AC à clé P-256 dans la chaîne : Sectigo Public Server Authentication CA DV E36. Un nouveau certificat sera requis avant le 2027-03-15."
+    },
+    "google.com": {
+      "site": "google.com",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "concerne",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "*.google.com",
+          "emetteur": "WE2",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2027-01-26",
+          "sha256": "2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "WE2",
+          "emetteur": "GTS Root R4",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2029-02-20",
+          "sha256": "9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "GTS Root R4",
+          "emetteur": "GTS Root R4",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2036-06-22",
+          "sha256": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "AC à clé P-256 dans la chaîne : WE2. Un nouveau certificat sera requis avant le 2027-03-15."
+    },
+    "letsencrypt.org": {
+      "site": "letsencrypt.org",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "feuille_p256",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "letsencrypt.org",
+          "emetteur": "YE2",
+          "cle": "ECDSA P-256",
+          "p256": true,
+          "expire": "2027-03-05",
+          "sha256": "ddbed91394b0d03c78580fc774e04158af36d811823ea43d317a074c78579298",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "YE2",
+          "emetteur": "Root YE",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2028-09-02",
+          "sha256": "97658de8c68dfa98ace1e5028a63d54a1aae911b3e21471076c6850cd08cbab4",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "Root YE",
+          "emetteur": "ISRG Root X2",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2032-09-02",
+          "sha256": "0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "ISRG Root X2",
+          "emetteur": "ISRG Root X2",
+          "cle": "ECDSA P-384",
+          "p256": false,
+          "expire": "2040-09-17",
+          "sha256": "69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "Aucune AC P-256, mais la clé du serveur est P-256 : Google recommande d'en changer (non bloquant)."
+    },
+    "quebec.ca": {
+      "site": "quebec.ca",
+      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "verdict": "ok",
+      "chaine_verifiee": true,
+      "chaine": [
+        {
+          "role": "feuille",
+          "sujet": "www.quebec.ca",
+          "emetteur": "Amazon RSA 2048 M04",
+          "cle": "RSA 2048",
+          "p256": false,
+          "expire": "2027-02-20",
+          "sha256": "416204378bbb4c42bfe6f15d8c78dd11859da3cf482597ab44e4cfc14500c1ee",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "intermédiaire",
+          "sujet": "Amazon RSA 2048 M04",
+          "emetteur": "Amazon Root CA 1",
+          "cle": "RSA 2048",
+          "p256": false,
+          "expire": "2030-08-23",
+          "sha256": "138bdf6e23ac971eb4e626b279dd6a26f057510f1de394293a5eea2860de019b",
+          "ajoute_du_magasin": false
+        },
+        {
+          "role": "racine",
+          "sujet": "Amazon Root CA 1",
+          "emetteur": "Amazon Root CA 1",
+          "cle": "RSA 2048",
+          "p256": false,
+          "expire": "2038-01-17",
+          "sha256": "8ecde6884f3d87b1125ba31ac3fcb13d7016de7f57cc904fe1cb97c6ae98196e",
+          "ajoute_du_magasin": false
+        }
+      ],
+      "message": "Aucune clé P-256 dans la chaîne."
+    }
+  },
+  "mis_a_jour": "2026-12-05T13:03:15+00:00"
 }
