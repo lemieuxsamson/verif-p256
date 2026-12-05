@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérif P-256 — Chrome, 15 mars 2027</title>
+<meta name="description" content="Vérifiez si la chaîne de certificats d'un site dépend d'une autorité de certification ECDSA P-256, dont Chrome cessera de faire confiance le 15 mars 2027.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111827'/><path d='M9 15v-3a7 7 0 0 1 14 0v3' stroke='%23fbbf24' stroke-width='3' fill='none'/><rect x='7' y='15' width='18' height='12' rx='2.5' fill='%23fbbf24'/></svg>">
+<style>
+  :root {
+    --bg: #f6f5f1; --surface: #ffffff; --ink: #16181d; --muted: #5d6470; --line: #e4e2dc;
+    --accent: #1f3a5f; --accent-ink: #ffffff;
+    --red: #b42318; --red-bg: #fdecea; --amber: #a15c07; --amber-bg: #fdf3e1;
+    --green: #157347; --green-bg: #e7f5ed; --grey: #5d6470; --grey-bg: #eeede9;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101215; --surface: #181b20; --ink: #eceae4; --muted: #9aa1ab; --line: #2a2e35;
+      --accent: #f2c14e; --accent-ink: #1b1605;
+      --red: #ff8a7a; --red-bg: #3a1714; --amber: #f5b950; --amber-bg: #33240a;
+      --green: #6fd3a0; --green-bg: #0f2a1d; --grey: #a3a9b2; --grey-bg: #23272d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  header .kicker { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; }
+  .countdown { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 18px; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
+  .countdown b { font: 700 18px var(--mono); }
+
+  form { display: flex; gap: 8px; margin: 28px 0 10px; }
+  input[type=text] { flex: 1; min-width: 0; padding: 14px 16px; font: 16px var(--mono); color: var(--ink);
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; outline: none; }
+  input[type=text]:focus { border-color: var(--accent); }
+  button, .btn { padding: 0 20px; font: 600 15px system-ui, sans-serif; border: 0; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+  #reponse:empty { display: none; }
+  #reponse { margin-top: 18px; }
+  .pending { padding: 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: var(--surface); }
+  .pending p { margin: 0 0 14px; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 14px; }
+  .chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+    padding: 6px 12px; font: 600 13px system-ui, sans-serif; cursor: pointer; min-height: 0; }
+  .chip[aria-pressed=true] { border-color: var(--ink); }
+  .chip .n { font-family: var(--mono); margin-left: 4px; }
+  .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
+  .section-title h2 { font-size: 18px; margin: 0; }
+  .section-title a { font-size: 13px; color: var(--muted); }
+
+  .site { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+  .site summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid;
+    grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .site summary::-webkit-details-marker { display: none; }
+  .site .host { font: 600 15px var(--mono); overflow-wrap: anywhere; }
+  .site .date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .badge { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+  .v-concerne { color: var(--red); background: var(--red-bg); }
+  .v-feuille_p256 { color: var(--amber); background: var(--amber-bg); }
+  .v-ok { color: var(--green); background: var(--green-bg); }
+  .v-erreur { color: var(--grey); background: var(--grey-bg); }
+  .body { padding: 0 16px 16px; }
+  .msg { margin: 0 0 12px; font-size: 14px; }
+  .chain { list-style: none; margin: 0; padding: 0; position: relative; }
+  .chain li { position: relative; padding: 10px 12px 10px 30px; border-radius: 10px; }
+  .chain li::before { content: ""; position: absolute; left: 12px; top: 16px; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--muted); }
+  .chain li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 27px; bottom: -14px;
+    width: 1px; background: var(--line); }
+  .chain li.p256 { background: var(--red-bg); }
+  .chain li.p256::before { background: var(--red); }
+  .chain li.p256.leaf { background: var(--amber-bg); }
+  .chain li.p256.leaf::before { background: var(--amber); }
+  .chain .role { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .chain .nom { font-weight: 600; overflow-wrap: anywhere; }
+  .chain .meta { font: 13px var(--mono); color: var(--muted); }
+  .chain .meta strong { color: var(--ink); }
+  .empty { color: var(--muted); padding: 20px 0; }
+
+  .explain { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .explain h2 { font-size: 16px; color: var(--ink); margin: 0 0 8px; }
+  .explain dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0; }
+  .explain dt { margin: 0; }
+  .explain dd { margin: 0; }
+  a { color: inherit; }
+  footer { margin-top: 30px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 520px) {
+    form { flex-direction: column; }
+    .site summary { grid-template-columns: auto 1fr; }
+    .site .host { text-align: right; }
+    .site .date { grid-column: 1 / -1; order: 3; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Chrome · fin de confiance ECDSA P-256</div>
+    <h1>Votre site dépend-il d'une AC à clé P-256&nbsp;?</h1>
+    <p class="lede">À partir du 15 mars 2027, Chrome prévoit de ne plus faire confiance aux autorités de certification
+      dont la clé est ECDSA P-256. Les sites concernés afficheront une page d'avertissement plein écran.</p>
+    <div class="countdown"><b id="jours">—</b> <span>jours avant le 15 mars 2027</span></div>
+  </header>
+
+  <form id="f" autocomplete="off">
+    <input id="q" type="text" inputmode="url" placeholder="exemple.com" aria-label="Nom du site" spellcheck="false" autocapitalize="none">
+    <button type="submit">Vérifier</button>
+  </form>
+  <p class="hint">Saisissez un nom d'hôte, avec le port au besoin (exemple.com:8443).</p>
+  <div id="reponse" aria-live="polite"></div>
+
+  <div class="stats" id="stats"></div>
+  <div class="section-title">
+    <h2>Sites analysés</h2>
+    <a href="#" id="csv">Exporter en CSV</a>
+  </div>
+  <div id="liste"><p class="empty">Chargement…</p></div>
+
+  <section class="explain">
+    <h2>Lecture des résultats</h2>
+    <dl>
+      <dt><span class="badge v-concerne">Concerné</span></dt>
+      <dd>Un certificat intermédiaire ou racine a une clé P-256. Il faut un nouveau certificat d'une AC qui n'utilise pas P-256, avant l'échéance.</dd>
+      <dt><span class="badge v-feuille_p256">À surveiller</span></dt>
+      <dd>Aucune AC P-256, mais la clé du serveur l'est. Ce n'est pas bloquant ; Google recommande quand même d'en changer.</dd>
+      <dt><span class="badge v-ok">OK</span></dt>
+      <dd>Aucune clé P-256 dans la chaîne analysée.</dd>
+      <dt><span class="badge v-erreur">Erreur</span></dt>
+      <dd>Le site n'a pas répondu en TLS depuis les serveurs de GitHub (réseau interne, pare-feu, nom inexistant).</dd>
+    </dl>
+    <p>Méthode : une GitHub Action se connecte au site, récupère la chaîne présentée, la complète avec la racine
+      du magasin de confiance Ubuntu et lit l'algorithme de chaque clé. Chrome peut construire un autre chemin
+      (certificats croisés) ; en cas de doute, vérifiez dans le visualiseur de certificats de Chrome.
+      Les sites internes ne sont pas joignables depuis GitHub : utilisez le script en local (voir le README).</p>
+    <p>Source : <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" rel="noopener">Google — Keeping HTTPS connections safe in Chrome</a></p>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(() => {
+  const ECHEANCE = new Date("2027-03-15T00:00:00Z");
+  const LIBELLE = { concerne: "Concerné", feuille_p256: "À surveiller", ok: "OK", erreur: "Erreur" };
+  const ORDRE = { concerne: 0, feuille_p256: 1, erreur: 2, ok: 3 };
+
+  // Dépôt déduit de l'URL GitHub Pages (proprietaire.github.io/depot/), sinon valeurs par défaut.
+  const host = location.hostname;
+  const OWNER = host.endsWith(".github.io") ? host.split(".")[0] : "lemieuxsamson";
+  const REPO = (host.endsWith(".github.io") && location.pathname.split("/")[1]) || "verif-p256";
+  const DEPOT = `https://github.com/${OWNER}/${REPO}`;
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const jours = Math.max(0, Math.ceil((ECHEANCE - new Date()) / 86400000));
+  $("#jours").textContent = jours.toLocaleString("fr-CA");
+
+  const HOTE_RE = /^(?=.{4,253}(?::\d{1,5})?$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::\d{1,5})?$/;
+  function normaliser(v) {
+    let s = v.trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
+    s = s.split(/[/?#]/)[0].split("@").pop().replace(/\.$/, "");
+    if (s.endsWith(":443")) s = s.slice(0, -4);
+    return HOTE_RE.test(s) ? s : null;
+  }
+
+  let donnees = { sites: {} };
+  let filtre = null;
+
+  function carte(r, ouvert = false) {
+    const chaine = (r.chaine || []).map((c) => {
+      const cls = [c.p256 ? "p256" : "", c.role === "feuille" ? "leaf" : ""].join(" ");
+      return `<li class="${cls}">
+        <div class="role">${esc(c.role)}${c.ajoute_du_magasin ? " · magasin de confiance" : ""}</div>
+        <div class="nom">${esc(c.sujet)}</div>
+        <div class="meta"><strong>${esc(c.cle)}</strong> · expire ${esc(c.expire)}</div>
+      </li>`;
+    }).join("");
+    const date = r.analyse_le ? new Date(r.analyse_le).toLocaleDateString("fr-CA", { day: "numeric", month: "short", year: "numeric" }) : "";
+    return `<details class="site"${ouvert ? " open" : ""}>
+      <summary>
+        <span class="badge v-${esc(r.verdict)}">${esc(LIBELLE[r.verdict] || r.verdict)}</span>
+        <span class="host">${esc(r.site)}</span>
+        <span class="date">${esc(date)}</span>
+      </summary>
+      <div class="body">
+        <p class="msg">${esc(r.message)}</p>
+        ${chaine ? `<ul class="chain">${chaine}</ul>` : ""}
+      </div>
+    </details>`;
+  }
+
+  function rendreListe() {
+    const sites = Object.values(donnees.sites || {});
+    const compte = { concerne: 0, feuille_p256: 0, ok: 0, erreur: 0 };
+    sites.forEach((s) => (compte[s.verdict] = (compte[s.verdict] || 0) + 1));
+    $("#stats").innerHTML = [["", "Tous", sites.length], ...Object.keys(compte).map((k) => [k, LIBELLE[k], compte[k]])]
+      .map(([k, l, n]) => `<button class="chip" data-k="${k}" aria-pressed="${(filtre || "") === k}">${l}<span class="n">${n}</span></button>`).join("");
+    const vus = sites.filter((s) => !filtre || s.verdict === filtre)
+      .sort((a, b) => (ORDRE[a.verdict] - ORDRE[b.verdict]) || a.site.localeCompare(b.site));
+    $("#liste").innerHTML = vus.length ? vus.map((s) => carte(s)).join("")
+      : `<p class="empty">${sites.length ? "Aucun site dans cette catégorie." : "Aucun site analysé pour l'instant."}</p>`;
+    $("#footer").textContent = donnees.mis_a_jour
+      ? `Dernière mise à jour : ${new Date(donnees.mis_a_jour).toLocaleString("fr-CA")}` : "";
+  }
+
+  $("#stats").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    filtre = b.dataset.k || null; rendreListe();
+  });
+
+  $("#f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = normaliser($("#q").value);
+    const zone = $("#reponse");
+    if (!n) { zone.innerHTML = `<div class="pending"><p>Ce n'est pas un nom d'hôte valide. Exemple : <code>exemple.com</code></p></div>`; return; }
+    const r = donnees.sites?.[n];
+    const url = `${DEPOT}/issues/new?template=verifier.yml&title=${encodeURIComponent("[Vérif] " + n)}&sites=${encodeURIComponent(n)}`;
+    const bouton = `<a class="btn${r ? " secondary" : ""}" href="${url}" target="_blank" rel="noopener">${r ? "Relancer l'analyse" : "Lancer l'analyse"}</a>`;
+    zone.innerHTML = r
+      ? carte(r, true) + `<p class="hint" style="margin-top:10px">${bouton}</p>`
+      : `<div class="pending"><p><strong>${esc(n)}</strong> n'a pas encore été analysé. L'analyse s'exécute sur GitHub
+           (environ une minute) ; le résultat apparaîtra ici et en commentaire de l'issue.</p>${bouton}</div>`;
+  });
+
+  $("#csv").addEventListener("click", (e) => {
+    e.preventDefault();
+    const lignes = [["site", "verdict", "ac_p256", "cle_feuille", "chaine", "analyse_le", "message"]];
+    Object.values(donnees.sites || {}).forEach((s) => lignes.push([
+      s.site, LIBELLE[s.verdict] || s.verdict,
+      (s.chaine || []).slice(1).filter((c) => c.p256).map((c) => c.sujet).join(" | "),
+      s.chaine?.[0]?.cle || "",
+      (s.chaine || []).map((c) => `${c.sujet} (${c.cle})`).join(" > "),
+      s.analyse_le, s.message,
+    ]));
+    const csv = "﻿" + lignes.map((l) => l.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const a = Object.assign(document.createElement("a"), {
+      href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: "verif-p256.csv" });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  fetch("data/results.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : { sites: {} }))
+    .catch(() => ({ sites: {} }))
+    .then((d) => { donnees = d; rendreListe(); });
+})();
+</script>
+</body>
+</html>

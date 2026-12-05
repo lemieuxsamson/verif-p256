@@ -1,0 +1,20 @@
+name: Vérifier un site (ECDSA P-256)
+description: Analyse la chaîne de certificats d'un ou plusieurs sites et publie le résultat.
+title: "[Vérif] "
+labels: ["verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        L'analyse démarre automatiquement à l'ouverture de l'issue (propriétaire et collaborateurs seulement).
+        Le résultat est publié en commentaire et sur la page du projet, puis l'issue est fermée.
+  - type: textarea
+    id: sites
+    attributes:
+      label: Site(s) à vérifier
+      description: Un nom d'hôte par ligne. Port facultatif (exemple.com:8443). 50 sites maximum.
+      placeholder: |
+        exemple.com
+        portail.exemple.ca:8443
+    validations:
+      required: true

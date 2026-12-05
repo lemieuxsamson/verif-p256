@@ -1,0 +1,8 @@
+# Un nom d'hôte par ligne (port facultatif : exemple.com:8443).
+# Ces sites sont analysés chaque lundi et à chaque modification de ce fichier.
+google.com
+github.com
+letsencrypt.org
+cloudflare.com
+quebec.ca
+canada.ca
