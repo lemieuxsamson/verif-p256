@@ -4,7 +4,7 @@
   "sites": {
     "canada.ca": {
       "site": "canada.ca",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "ok",
       "chaine_verifiee": true,
       "chaine": [
@@ -43,7 +43,7 @@
     },
     "cloudflare.com": {
       "site": "cloudflare.com",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -82,7 +82,7 @@
     },
     "github.com": {
       "site": "github.com",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -121,7 +121,7 @@
     },
     "google.com": {
       "site": "google.com",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -160,28 +160,28 @@
     },
     "letsencrypt.org": {
       "site": "letsencrypt.org",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "feuille_p256",
       "chaine_verifiee": true,
       "chaine": [
         {
           "role": "feuille",
           "sujet": "letsencrypt.org",
-          "emetteur": "YE2",
+          "emetteur": "YE1",
           "cle": "ECDSA P-256",
           "p256": true,
-          "expire": "2027-03-05",
-          "sha256": "ddbed91394b0d03c78580fc774e04158af36d811823ea43d317a074c78579298",
+          "expire": "2027-03-07",
+          "sha256": "26b1106ec3c81adb97dcd3ae8815e30b1d7a4d0570e100c1bfc4e16319c05374",
           "ajoute_du_magasin": false
         },
         {
           "role": "intermédiaire",
-          "sujet": "YE2",
+          "sujet": "YE1",
           "emetteur": "Root YE",
           "cle": "ECDSA P-384",
           "p256": false,
           "expire": "2028-09-02",
-          "sha256": "97658de8c68dfa98ace1e5028a63d54a1aae911b3e21471076c6850cd08cbab4",
+          "sha256": "a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
           "ajoute_du_magasin": false
         },
         {
@@ -209,7 +209,7 @@
     },
     "quebec.ca": {
       "site": "quebec.ca",
-      "analyse_le": "2026-12-05T13:03:15+00:00",
+      "analyse_le": "2026-12-07T23:50:08+00:00",
       "verdict": "ok",
       "chaine_verifiee": true,
       "chaine": [
@@ -247,5 +247,5 @@
       "message": "Aucune clé P-256 dans la chaîne."
     }
   },
-  "mis_a_jour": "2026-12-05T13:03:15+00:00"
+  "mis_a_jour": "2026-12-07T23:50:08+00:00"
 }
