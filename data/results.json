@@ -4,7 +4,7 @@
   "sites": {
     "canada.ca": {
       "site": "canada.ca",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
       "verdict": "ok",
       "chaine_verifiee": true,
       "chaine": [
@@ -43,7 +43,7 @@
     },
     "cloudflare.com": {
       "site": "cloudflare.com",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -82,7 +82,7 @@
     },
     "github.com": {
       "site": "github.com",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -121,46 +121,46 @@
     },
     "google.com": {
       "site": "google.com",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
-      "verdict": "concerne",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "verdict": "feuille_p256",
       "chaine_verifiee": true,
       "chaine": [
         {
           "role": "feuille",
           "sujet": "*.google.com",
-          "emetteur": "WE2",
+          "emetteur": "WR2",
           "cle": "ECDSA P-256",
           "p256": true,
-          "expire": "2027-01-26",
-          "sha256": "2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2",
+          "expire": "2027-02-22",
+          "sha256": "c2d6d88312a0ed3f968ab2d63ce13ee05a3b5bceab9c8c29916ab3870d14ab5d",
           "ajoute_du_magasin": false
         },
         {
           "role": "intermédiaire",
-          "sujet": "WE2",
-          "emetteur": "GTS Root R4",
-          "cle": "ECDSA P-256",
-          "p256": true,
+          "sujet": "WR2",
+          "emetteur": "GTS Root R1",
+          "cle": "RSA 2048",
+          "p256": false,
           "expire": "2029-02-20",
-          "sha256": "9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+          "sha256": "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
           "ajoute_du_magasin": false
         },
         {
           "role": "racine",
-          "sujet": "GTS Root R4",
-          "emetteur": "GTS Root R4",
-          "cle": "ECDSA P-384",
+          "sujet": "GTS Root R1",
+          "emetteur": "GTS Root R1",
+          "cle": "RSA 4096",
           "p256": false,
           "expire": "2036-06-22",
-          "sha256": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d",
+          "sha256": "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf",
           "ajoute_du_magasin": false
         }
       ],
-      "message": "AC à clé P-256 dans la chaîne : WE2. Un nouveau certificat sera requis avant le 2027-03-15."
+      "message": "Aucune AC P-256, mais la clé du serveur est P-256 : Google recommande d'en changer (non bloquant)."
     },
     "letsencrypt.org": {
       "site": "letsencrypt.org",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
       "verdict": "feuille_p256",
       "chaine_verifiee": true,
       "chaine": [
@@ -209,7 +209,7 @@
     },
     "quebec.ca": {
       "site": "quebec.ca",
-      "analyse_le": "2026-12-07T23:50:08+00:00",
+      "analyse_le": "2026-12-15T07:41:38+00:00",
       "verdict": "ok",
       "chaine_verifiee": true,
       "chaine": [
@@ -247,5 +247,5 @@
       "message": "Aucune clé P-256 dans la chaîne."
     }
   },
-  "mis_a_jour": "2026-12-07T23:50:08+00:00"
+  "mis_a_jour": "2026-12-15T07:41:39+00:00"
 }
