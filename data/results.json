@@ -4,46 +4,15 @@
   "sites": {
     "canada.ca": {
       "site": "canada.ca",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
-      "verdict": "ok",
-      "chaine_verifiee": true,
-      "chaine": [
-        {
-          "role": "feuille",
-          "sujet": "www1.canada.ca",
-          "emetteur": "Entrust OV TLS Issuing RSA CA 2",
-          "cle": "RSA 2048",
-          "p256": false,
-          "expire": "2027-02-14",
-          "sha256": "c9a42a531425a257bae4abd3f65ed1d1ee2bfd672432d5a0d5801826880befe4",
-          "ajoute_du_magasin": false
-        },
-        {
-          "role": "intermédiaire",
-          "sujet": "Entrust OV TLS Issuing RSA CA 2",
-          "emetteur": "Sectigo Public Server Authentication Root R46",
-          "cle": "RSA 3072",
-          "p256": false,
-          "expire": "2027-12-10",
-          "sha256": "1f927f37470306afc3018ab049e6be1d3c0a3a45ca207f64f532512ba969eb94",
-          "ajoute_du_magasin": false
-        },
-        {
-          "role": "racine",
-          "sujet": "Sectigo Public Server Authentication Root R46",
-          "emetteur": "Sectigo Public Server Authentication Root R46",
-          "cle": "RSA 4096",
-          "p256": false,
-          "expire": "2046-03-21",
-          "sha256": "7bb647a62aeeac88bf257aa522d01ffea395e0ab45c73f93f65654ec38f25a06",
-          "ajoute_du_magasin": false
-        }
-      ],
-      "message": "Aucune clé P-256 dans la chaîne."
+      "analyse_le": "2026-12-21T19:49:58+00:00",
+      "verdict": "erreur",
+      "chaine_verifiee": false,
+      "chaine": [],
+      "message": "Connexion impossible : TimeoutError: timed out"
     },
     "cloudflare.com": {
       "site": "cloudflare.com",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "analyse_le": "2026-12-21T19:49:58+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -82,7 +51,7 @@
     },
     "github.com": {
       "site": "github.com",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "analyse_le": "2026-12-21T19:49:58+00:00",
       "verdict": "concerne",
       "chaine_verifiee": true,
       "chaine": [
@@ -121,7 +90,7 @@
     },
     "google.com": {
       "site": "google.com",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "analyse_le": "2026-12-21T19:49:58+00:00",
       "verdict": "feuille_p256",
       "chaine_verifiee": true,
       "chaine": [
@@ -160,7 +129,7 @@
     },
     "letsencrypt.org": {
       "site": "letsencrypt.org",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "analyse_le": "2026-12-21T19:49:58+00:00",
       "verdict": "feuille_p256",
       "chaine_verifiee": true,
       "chaine": [
@@ -209,7 +178,7 @@
     },
     "quebec.ca": {
       "site": "quebec.ca",
-      "analyse_le": "2026-12-15T07:41:38+00:00",
+      "analyse_le": "2026-12-21T19:49:58+00:00",
       "verdict": "ok",
       "chaine_verifiee": true,
       "chaine": [
@@ -247,5 +216,5 @@
       "message": "Aucune clé P-256 dans la chaîne."
     }
   },
-  "mis_a_jour": "2026-12-15T07:41:39+00:00"
+  "mis_a_jour": "2026-12-21T19:50:38+00:00"
 }
